@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101821-A8D4-greedy-fibonacci-average-closed-form",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for $j\\ge 0$. Define the sequence $(a_n)_{n\\ge1}$ (OEIS A248982) greedily. At step $n$, choose the smallest positive integer $x$ that has not appeared among $a_1,\\ldots,a_{n-1}$ and for which $(a_1+\\cdots+a_{n-1}+x)/n$ is a Fibonacci number. Set $a_n=x$.\n\nFried conjectured that for every integer $n\\ge10$,\n$$\na_n=\n\\begin{cases}\nnF_{n/2+3}-(n-1)F_{n/2+2}, & \\text{if } n \\text{ is even},\\\\\nF_{(n+1)/2+2}, & \\text{if } n \\text{ is odd}.\n\\end{cases}\n$$",
+          "title": "Fried’s closed-form conjecture for the greedy Fibonacci-average sequence (OEIS A248982)",
+          "value": "The formula evaluates each term from index $10$ onward using only its index and Fibonacci numbers."
+        },
+        "zh": {
+          "statement": "设 $F_0=0$、$F_1=1$，且对每个 $j\\ge 0$ 有 $F_{j+2}=F_{j+1}+F_j$。用贪心规则定义数列 $(a_n)_{n\\ge1}$（OEIS A248982）。第 $n$ 步取最小的正整数 $x$，要求 $x$ 未在 $a_1,\\ldots,a_{n-1}$ 中出现，且 $(a_1+\\cdots+a_{n-1}+x)/n$ 是斐波那契数。令 $a_n=x$。\n\nFried 猜测，对每个整数 $n\\ge10$，都有\n$$\na_n=\n\\begin{cases}\nnF_{n/2+3}-(n-1)F_{n/2+2}, & n\\text{ 为偶数},\\\\\nF_{(n+1)/2+2}, & n\\text{ 为奇数}.\n\\end{cases}\n$$",
+          "title": "Fried 关于斐波那契平均值贪心数列（OEIS A248982）的闭式猜想",
+          "value": "从第 $10$ 项起，该公式只用下标和斐波那契数就能求出各项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sela Fried"
+        ],
+        "locator": "Section 6, “Greedily defined sequences,” printed p. 8 (PDF p. 8). In the paragraph beginning “As mentioned earlier,” the displayed formula gives both parity cases for OEIS A248982 at every index from 10 onward.",
+        "path": "README.md",
+        "prior_credit": "Sela Fried formulated the two parity cases as a refinement of the closed-form conjecture in OEIS A248982. TrureTuring’s D5.S3.Arith.GreedyFibonacciAverageClosedForm.result proves both cases for every index from 10 onward at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "786a986ba462119e90d017c7a01b27b518016b8c",
+        "sha256": "10af569dfb31510321a9f9e63cbfc98dfeef8a51b6839adab70680a3d85636a7"
+      },
+      "state": "preparing",
+      "target_digest": "6a9838049b7d69266f918b6db20b14f25ee1169395f3d9672bdb64eed8d24132"
+    }
+  }
 }
