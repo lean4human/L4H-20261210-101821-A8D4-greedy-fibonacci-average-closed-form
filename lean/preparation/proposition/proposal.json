@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for $j\\ge 0$.",
+      "id": "fibonacci",
+      "lean_fragment": "def GreedyFibonacciAverageTarget.IsFib (k : ℕ) : Prop := ∃ m, Nat.fib m = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At step $n$, choose the smallest positive integer $x$ that has not appeared among $a_1,\\ldots,a_{n-1}$ and for which $(a_1+\\cdots+a_{n-1}+x)/n$ is a Fibonacci number. Set $a_n=x$.",
+      "id": "greedy-history",
+      "lean_fragment": "def GreedyFibonacciAverageTarget.nextVal (L : List ℕ) (n : ℕ) : ℕ :=\n  if hn : 0 < n then Nat.find (GreedyFibonacciAverageTarget.good_exists L n hn) else 0\n\n/-- The first `n` terms of the sequence, in order. -/\ndef GreedyFibonacciAverageTarget.hist : ℕ → List ℕ\n  | 0 => []\n  | (n + 1) =>\n      GreedyFibonacciAverageTarget.hist n ++ [GreedyFibonacciAverageTarget.nextVal (GreedyFibonacciAverageTarget.hist n) (n + 1)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the exact rational average. The sum of the terms before $a_1$ is $0$.",
+      "id": "exact-average",
+      "lean_fragment": "0 < v ∧ v ∉ L ∧ n ∣ (L.sum + v) ∧ GreedyFibonacciAverageTarget.IsFib ((L.sum + v) / n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fried conjectured that for every integer $n\\ge10$,",
+      "id": "index-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 10 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nF_{n/2+3}-(n-1)F_{n/2+2}, & \\text{if } n \\text{ is even},\\\\",
+      "id": "even-formula",
+      "lean_fragment": "(n % 2 = 0 → GreedyFibonacciAverageTarget.a n + (n - 1) * Nat.fib (n / 2 + 2) = n * Nat.fib (n / 2 + 3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_{(n+1)/2+2}, & \\text{if } n \\text{ is odd}.",
+      "id": "odd-formula",
+      "lean_fragment": "(n % 2 = 1 → GreedyFibonacciAverageTarget.a n = Nat.fib ((n + 1) / 2 + 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-786a986ba462119e90d017c7a01b27b518016b8c",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the least unused positive integer with an exact Fibonacci running average at every positive step. It asks for the two closed forms from index ten onward, one for even indices and one for odd indices.",
+      "credit": "Sela Fried stated the two-branch refinement of the OEIS conjectures in section six of his journal article. Trureturing supplies the fixed Lean proof of both branches. The Trureturing source dossier credits Colin Barker with the earlier OEIS conjecture equivalent to the odd branch alone.",
+      "motivation": "Each new term is defined through all of the preceding terms. Fried’s proposed formulas would let a reader calculate any term from the tenth onward directly from its index and Fibonacci numbers.",
+      "statement": "Let $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for $j\\ge 0$. Define the sequence $(a_n)_{n\\ge1}$ (OEIS A248982) greedily. At step $n$, choose the smallest positive integer $x$ that has not appeared among $a_1,\\ldots,a_{n-1}$ and for which $(a_1+\\cdots+a_{n-1}+x)/n$ is a Fibonacci number. Set $a_n=x$.\n\nFried conjectured that for every integer $n\\ge10$,\n$$\na_n=\n\\begin{cases}\nnF_{n/2+3}-(n-1)F_{n/2+2}, & \\text{if } n \\text{ is even},\\\\\nF_{(n+1)/2+2}, & \\text{if } n \\text{ is odd}.\n\\end{cases}\n$$",
+      "title": "Fried’s closed-form conjecture for the greedy Fibonacci-average sequence (OEIS A248982)"
+    },
+    "zh": {
+      "contribution": "形式化目标在每个正整数步选取尚未出现且使前缀平均值恰为斐波那契数的最小正整数，并陈述第十项起偶数和奇数下标各自的闭式。",
+      "credit": "Sela Fried 在期刊论文第六节提出了对 OEIS 早期猜想的两分支改进。Trureturing 提供了固定版本的 Lean 证明。Trureturing 题源档案将与奇数分支等价的早期 OEIS 猜想归于 Colin Barker。",
+      "motivation": "依照贪心定义，求下一项需要用到此前的所有项。Fried 提出的两种闭式可以从第十项起，仅凭下标和斐波那契数直接求出各项。",
+      "statement": "设 $F_0=0$、$F_1=1$，且对每个 $j\\ge 0$ 有 $F_{j+2}=F_{j+1}+F_j$。用贪心规则定义数列 $(a_n)_{n\\ge1}$（OEIS A248982）。第 $n$ 步取最小的正整数 $x$，要求 $x$ 未在 $a_1,\\ldots,a_{n-1}$ 中出现，且 $(a_1+\\cdots+a_{n-1}+x)/n$ 是斐波那契数。令 $a_n=x$。\n\nFried 猜测，对每个整数 $n\\ge10$，都有\n$$\na_n=\n\\begin{cases}\nnF_{n/2+3}-(n-1)F_{n/2+2}, & n\\text{ 为偶数},\\\\\nF_{(n+1)/2+2}, & n\\text{ 为奇数}.\n\\end{cases}\n$$",
+      "title": "Fried 关于斐波那契平均值贪心数列（OEIS A248982）的闭式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101821-A8D4-greedy-fibonacci-average-closed-form",
+  "review_scope": {
+    "boundary_cases": "The first history is empty with sum zero. The first covered even and odd indices are ten and eleven respectively. Earlier positive indices remain part of the history used by the greedy definition.",
+    "correspondence": {
+      "conclusion": "The even branch asserts the difference of the two Fibonacci products, expressed by moving the subtracted product to the left. The odd branch directly asserts the Fibonacci value at half the successor index plus two.",
+      "correspondence": "Divisibility and Fibonacci membership of the quotient express the exact average. The two parity conditions cover the full lower-bounded index range and place every offset and coefficient at the position given in the publication.",
+      "definitions": "Natural Fibonacci numbers use the usual zero and one seeds. The history starts empty, and each successor appends the least positive unused value for which the prefix sum is divisible by the index and its quotient is Fibonacci.",
+      "hypotheses": "At each positive sequence step, admissibility requires a positive unused integer and an exact Fibonacci average. The closed forms apply to an arbitrary integer index at least ten, with the corresponding parity.",
+      "reviewer": "site-review-y1tmv1p9Q-UPV4OvMtQbT4AzTgBEJg8SndGJNoxumcs",
+      "scope": "The audited target is Fried’s two-branch closed form. His separately posed disjointness conjecture and the earlier OEIS recurrence have independent source locations. The earlier OEIS odd-index question is covered by the odd branch.",
+      "source_statement": "The paragraph beginning “As mentioned earlier” on page eight of Fried’s journal article defines the OEIS sequence and conjectures both closed forms from index ten onward."
+    },
+    "dependencies": "The frozen target uses Mathlib for Fibonacci numbers, natural divisibility and least witnesses. Its greedy definitions and claim correspond to the fixed Trureturing proof. The proof imports the separately formalized Fibonacci disjointness result.",
+    "domains": "Sequence terms and examined candidates are natural numbers with positivity enforced for admissibility. Natural theorem indices at least ten cover exactly the integer indices in the paper’s stated range.",
+    "nonvacuity": "The candidate existence theorem produces a positive unused value at every positive index. Both parity conditions occur in the quantified range, already at ten and eleven.",
+    "preparer": "site-publication-786a986ba462119e90d017c7a01b27b518016b8c",
+    "reviewer": "site-review-y1tmv1p9Q-UPV4OvMtQbT4AzTgBEJg8SndGJNoxumcs",
+    "source_sha256": "10af569dfb31510321a9f9e63cbfc98dfeef8a51b6839adab70680a3d85636a7",
+    "target_digest": "6a9838049b7d69266f918b6db20b14f25ee1169395f3d9672bdb64eed8d24132"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sela Fried"
+    ],
+    "locator": "Section 6, “Greedily defined sequences,” printed p. 8 (PDF p. 8). In the paragraph beginning “As mentioned earlier,” the displayed formula gives both parity cases for OEIS A248982 at every index from 10 onward.",
+    "path": "README.md",
+    "prior_credit": "Sela Fried formulated the two parity cases as a refinement of the closed-form conjecture in OEIS A248982. TrureTuring’s D5.S3.Arith.GreedyFibonacciAverageClosedForm.result proves both cases for every index from 10 onward at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "786a986ba462119e90d017c7a01b27b518016b8c",
+    "sha256": "10af569dfb31510321a9f9e63cbfc98dfeef8a51b6839adab70680a3d85636a7"
+  },
+  "source_digest": "10af569dfb31510321a9f9e63cbfc98dfeef8a51b6839adab70680a3d85636a7",
+  "sources": {
+    "README.md": {
+      "sha256": "10af569dfb31510321a9f9e63cbfc98dfeef8a51b6839adab70680a3d85636a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- `k` is a Fibonacci number. -/\ndef GreedyFibonacciAverageTarget.IsFib (k : ℕ) : Prop := ∃ m, Nat.fib m = k\n\ninstance : DecidablePred GreedyFibonacciAverageTarget.IsFib := fun k =>\n  decidable_of_iff ((List.range (k + 2)).any (fun m => Nat.fib m == k) = true)\n    (by\n      simp only [List.any_eq_true, List.mem_range, beq_iff_eq]\n      constructor\n      · rintro ⟨m, -, hm⟩\n        exact ⟨m, hm⟩\n      · rintro ⟨m, hm⟩\n        refine ⟨m, ?_, hm⟩\n        have h := Nat.le_fib_add_one m\n        rw [hm] at h\n        omega)\n\n/-- After the history `L`, the value `v` is admissible at step `n`: it is positive, unused, and\nmakes the average of the first `n` terms a Fibonacci number. -/\ndef GreedyFibonacciAverageTarget.Good (L : List ℕ) (n v : ℕ) : Prop :=\n  0 < v ∧ v ∉ L ∧ n ∣ (L.sum + v) ∧ GreedyFibonacciAverageTarget.IsFib ((L.sum + v) / n)\n\ninstance (L : List ℕ) (n v : ℕ) : Decidable (GreedyFibonacciAverageTarget.Good L n v) := by\n  unfold GreedyFibonacciAverageTarget.Good\n  infer_instance\n\n/-- Every step admits some value, so the greedy rule never stalls. -/\ntheorem GreedyFibonacciAverageTarget.good_exists (L : List ℕ) (n : ℕ) (hn : 0 < n) : ∃ v, GreedyFibonacciAverageTarget.Good L n v := by\n  have mem_le_sum : ∀ (K : List ℕ) (x : ℕ), x ∈ K → x ≤ K.sum := by\n    intro K\n    induction K with\n    | nil => intro x hx; cases hx\n    | cons b t ih =>\n      intro x hx\n      rw [List.sum_cons]\n      rcases List.mem_cons.mp hx with h | h\n      · omega\n      · have := ih x h\n        omega\n  set M := L.sum with hM\n  have hfib : 2 * M + 1 ≤ Nat.fib (2 * M + 2) := by\n    have h := Nat.le_fib_add_one (2 * M + 2)\n    omega\n  have hbig : 2 * M + 1 ≤ n * Nat.fib (2 * M + 2) :=\n    le_trans hfib (Nat.le_mul_of_pos_left _ hn)\n  refine ⟨n * Nat.fib (2 * M + 2) - M, ?_, ?_, ?_, ?_⟩\n  · omega\n  · intro hmem\n    have : (n * Nat.fib (2 * M + 2) - M) ≤ M := by\n      rw [hM]\n      exact mem_le_sum L _ hmem\n    omega\n  · have : M + (n * Nat.fib (2 * M + 2) - M) = n * Nat.fib (2 * M + 2) := by omega\n    rw [this]\n    exact Dvd.intro _ rfl\n  · have he : M + (n * Nat.fib (2 * M + 2) - M) = n * Nat.fib (2 * M + 2) := by omega\n    rw [he, Nat.mul_div_cancel_left _ hn]\n    exact ⟨2 * M + 2, rfl⟩\n\n/-- The greedy value at step `n` after history `L`. -/\ndef GreedyFibonacciAverageTarget.nextVal (L : List ℕ) (n : ℕ) : ℕ :=\n  if hn : 0 < n then Nat.find (GreedyFibonacciAverageTarget.good_exists L n hn) else 0\n\n/-- The first `n` terms of the sequence, in order. -/\ndef GreedyFibonacciAverageTarget.hist : ℕ → List ℕ\n  | 0 => []\n  | (n + 1) =>\n      GreedyFibonacciAverageTarget.hist n ++ [GreedyFibonacciAverageTarget.nextVal (GreedyFibonacciAverageTarget.hist n) (n + 1)]\n\n/-- The sequence of distinct least positive numbers whose running averages are Fibonacci. -/\ndef GreedyFibonacciAverageTarget.a (n : ℕ) : ℕ := GreedyFibonacciAverageTarget.nextVal (GreedyFibonacciAverageTarget.hist (n - 1)) n\n\n/-- Fried’s formulas for the even and odd indices starting at ten. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 10 ≤ n →\n    (n % 2 = 0 → GreedyFibonacciAverageTarget.a n + (n - 1) * Nat.fib (n / 2 + 2) = n * Nat.fib (n / 2 + 3)) ∧\n    (n % 2 = 1 → GreedyFibonacciAverageTarget.a n = Nat.fib ((n + 1) / 2 + 2))\n",
+    "state": "preparing",
+    "target_digest": "6a9838049b7d69266f918b6db20b14f25ee1169395f3d9672bdb64eed8d24132"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-index value is zero and the one-index value is one, as in the manuscript.",
+      "clause": "fibonacci",
+      "conclusion": "A candidate quotient is Fibonacci exactly when it equals a value of that same sequence.",
+      "definitions": "Mathlib’s natural Fibonacci sequence starts with zero and one and follows the recurrence in the frozen manuscript.",
+      "dependencies": "The Mathlib Fibonacci definition determines the values and the bound used to decide existential membership.",
+      "hypotheses": "The manuscript puts the recurrence at every nonnegative index, the index domain of the Lean definition.",
+      "nonvacuity": "The initial Fibonacci values exist, and the running quotient of a positive sum at a positive admissible step is positive.",
+      "quantifiers": "Fibonacci membership is defined for each natural value by an existential natural index.",
+      "scope_and_credit": "The seeds and recurrence make explicit the conventional Fibonacci indexing used by Fried on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first step uses the empty history and each later step includes every positive-index term already selected.",
+      "clause": "greedy-history",
+      "conclusion": "The least-witness operator selects the smallest admissible natural number, which is exactly the smallest admissible positive integer.",
+      "definitions": "The history is built by appending one term per step, and the term at a positive index uses the history of the preceding indices.",
+      "dependencies": "The history invokes the same next-value function at every successor and its existence theorem supplies the least witness.",
+      "hypotheses": "Admissibility jointly requires positivity, absence from the history, and the exact prefix-average condition.",
+      "nonvacuity": "At each positive step an admissible candidate exists, so the least-witness definition yields an actual term.",
+      "quantifiers": "The rule runs at every positive index, searches natural candidates, and tests absence from the entire prior history.",
+      "scope_and_credit": "This is the greedy rule for the OEIS sequence named in Fried’s page eight paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the history is empty, its sum is zero, and the candidate itself is the average.",
+      "clause": "exact-average",
+      "conclusion": "An exact average is Fibonacci exactly when divisibility holds and the resulting natural quotient is Fibonacci.",
+      "definitions": "The history sum is the preceding sum, and divisibility makes the natural quotient equal the exact rational average.",
+      "dependencies": "List sums, natural divisibility, natural division and the Fibonacci membership predicate implement the average test.",
+      "hypotheses": "The greedy rule calls the admissibility test with positive step index, so its average has a nonzero denominator.",
+      "nonvacuity": "The documented witness construction uses a sufficiently large Fibonacci multiple of the step to realize the condition.",
+      "quantifiers": "For every positive index and candidate, the test concerns the average of all preceding terms together with that candidate.",
+      "scope_and_credit": "Exact division spells out the meaning of the average in the definition of sequence A248982 cited by Fried.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ten is the first index within scope, and eleven is the first odd index within scope.",
+      "clause": "index-range",
+      "conclusion": "Both conditional identities are required for the same universal index range specified in the published display.",
+      "definitions": "The same greedy sequence is defined for every positive step, including the preceding terms on which the formulas depend.",
+      "dependencies": "The normalization from integer indices to natural indices uses only the positive lower bound in the source.",
+      "hypotheses": "The lower bound is inclusive at ten, and the two parity conditions apply inside its scope.",
+      "nonvacuity": "Every natural number has remainder zero or one on division by two, and each remainder occurs above the bound.",
+      "quantifiers": "The universal quantifier covers every natural index, and every integer at least ten is such an index.",
+      "scope_and_credit": "The lower bound is stated in Fried’s conjectural closed-form paragraph in section six on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first even index, ten, the Fibonacci subscripts are eight and seven and the coefficients are ten and nine.",
+      "clause": "even-formula",
+      "conclusion": "Moving the product with the predecessor of the index to the left gives the Lean equality and preserves the difference in the journal formula.",
+      "definitions": "For an even index the quotient by two is exact, and the Fibonacci subscripts are that quotient plus three and plus two.",
+      "dependencies": "The alignment uses ordinary additive rearrangement and does not require natural subtraction of the two products.",
+      "hypotheses": "The lower bound and even parity are the hypotheses of the first displayed branch in the original conjecture.",
+      "nonvacuity": "Ten satisfies both hypotheses, and the same parity recurs for all even indices thereafter.",
+      "quantifiers": "The identity applies to every index at least ten with zero remainder upon division by two.",
+      "scope_and_credit": "The even identity is the first branch of Fried’s two-branch refinement in the page eight display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eleven is the first odd index in range, and its Fibonacci subscript is eight.",
+      "clause": "odd-formula",
+      "conclusion": "The term equals the Fibonacci number whose subscript is two more than half the successor index.",
+      "definitions": "For an odd index its successor is even, so halving the successor is exact before adding two.",
+      "dependencies": "The term is defined by the same greedy history as the even branch and uses the same Mathlib Fibonacci sequence.",
+      "hypotheses": "The lower bound and odd parity give the remaining indices in the conditional display on page eight.",
+      "nonvacuity": "Eleven satisfies both hypotheses, and the same parity recurs for all odd indices thereafter.",
+      "quantifiers": "The identity applies to every index at least ten with remainder one upon division by two.",
+      "scope_and_credit": "The second branch is in Fried’s display. The source dossier also records Colin Barker’s equivalent earlier OEIS conjecture for odd indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d052a42c341104d6a3adc3f3b73a5b1d80f7259b070b08ab32fa4ffd05ec2429",
+  "repository": "lean4human/L4H-20261210-101821-A8D4-greedy-fibonacci-average-closed-form",
+  "reviewer_operation": "site-review-y1tmv1p9Q-UPV4OvMtQbT4AzTgBEJg8SndGJNoxumcs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the conventional Fibonacci indexing, the positive least-unused rule with its exact prefix average, the initial empty sum, and Fried’s two parity equations for all indices from ten. The Lean target preserves each part. The independent disjointness conjecture begins after the closed-form paragraph and has its own problem identifier.",
+  "source_digest": "10af569dfb31510321a9f9e63cbfc98dfeef8a51b6839adab70680a3d85636a7",
+  "target_id": "proposition"
+}
