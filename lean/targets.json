@@ -24,6 +24,30 @@
           "value": "从第 $10$ 项起，该公式只用下标和斐波那契数就能求出各项。"
         }
       },
+      "review": {
+        "boundary_cases": "The first history is empty with sum zero. The first covered even and odd indices are ten and eleven respectively. Earlier positive indices remain part of the history used by the greedy definition.",
+        "correspondence": {
+          "conclusion": "The even branch asserts the difference of the two Fibonacci products, expressed by moving the subtracted product to the left. The odd branch directly asserts the Fibonacci value at half the successor index plus two.",
+          "correspondence": "Divisibility and Fibonacci membership of the quotient express the exact average. The two parity conditions cover the full lower-bounded index range and place every offset and coefficient at the position given in the publication.",
+          "definitions": "Natural Fibonacci numbers use the usual zero and one seeds. The history starts empty, and each successor appends the least positive unused value for which the prefix sum is divisible by the index and its quotient is Fibonacci.",
+          "hypotheses": "At each positive sequence step, admissibility requires a positive unused integer and an exact Fibonacci average. The closed forms apply to an arbitrary integer index at least ten, with the corresponding parity.",
+          "reviewer": "site-review-y1tmv1p9Q-UPV4OvMtQbT4AzTgBEJg8SndGJNoxumcs",
+          "scope": "The audited target is Fried’s two-branch closed form. His separately posed disjointness conjecture and the earlier OEIS recurrence have independent source locations. The earlier OEIS odd-index question is covered by the odd branch.",
+          "source_statement": "The paragraph beginning “As mentioned earlier” on page eight of Fried’s journal article defines the OEIS sequence and conjectures both closed forms from index ten onward."
+        },
+        "dependencies": "The frozen target uses Mathlib for Fibonacci numbers, natural divisibility and least witnesses. Its greedy definitions and claim correspond to the fixed Trureturing proof. The proof imports the separately formalized Fibonacci disjointness result.",
+        "domains": "Sequence terms and examined candidates are natural numbers with positivity enforced for admissibility. Natural theorem indices at least ten cover exactly the integer indices in the paper’s stated range.",
+        "evidence": {
+          "audit_sha256": "663c08f5e86c90b1cb59c4cca76cb50a0e4c1007d8ad2efb90ecfb09c3f4adcc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d052a42c341104d6a3adc3f3b73a5b1d80f7259b070b08ab32fa4ffd05ec2429"
+        },
+        "nonvacuity": "The candidate existence theorem produces a positive unused value at every positive index. Both parity conditions occur in the quantified range, already at ten and eleven.",
+        "preparer": "site-publication-786a986ba462119e90d017c7a01b27b518016b8c",
+        "reviewer": "site-review-y1tmv1p9Q-UPV4OvMtQbT4AzTgBEJg8SndGJNoxumcs",
+        "source_sha256": "10af569dfb31510321a9f9e63cbfc98dfeef8a51b6839adab70680a3d85636a7",
+        "target_digest": "6a9838049b7d69266f918b6db20b14f25ee1169395f3d9672bdb64eed8d24132"
+      },
       "source": {
         "authors": [
           "Sela Fried"
@@ -34,7 +58,7 @@
         "revision": "786a986ba462119e90d017c7a01b27b518016b8c",
         "sha256": "10af569dfb31510321a9f9e63cbfc98dfeef8a51b6839adab70680a3d85636a7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a9838049b7d69266f918b6db20b14f25ee1169395f3d9672bdb64eed8d24132"
     }
   }
